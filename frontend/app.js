@@ -153,8 +153,8 @@
           v.status === "en_route"
             ? "#10b981"
             : v.status === "reserved"
-            ? "#38bdf8"
-            : "#cbd5e1";
+              ? "#38bdf8"
+              : "#cbd5e1";
         L.circleMarker([v.lat, v.lon], {
           radius: v.status === "en_route" ? 8 : 6,
           color: "#090e1a",
@@ -311,8 +311,8 @@
             sys.offline_backup_mode
               ? `BACKUP COMMS: ${sys.active_channel}`
               : wsConnected
-              ? "LIVE WS CONNECTED"
-              : "RECONNECTING..."
+                ? "LIVE WS CONNECTED"
+                : "RECONNECTING..."
           ),
           h(
             "span",
@@ -400,20 +400,20 @@
       ),
 
       sys.offline_backup_mode &&
-        h(
-          "div",
-          { className: "offline-banner" },
-          h("span", null, "INTERNET FAILOVER ACTIVE — Notification Agent switched to LoRa Mesh & Satellite SMS Backup Channel."),
-          h("span", null, "Zero packet loss for critical dispatch orders")
-        ),
+      h(
+        "div",
+        { className: "offline-banner" },
+        h("span", null, "INTERNET FAILOVER ACTIVE — Notification Agent switched to LoRa Mesh & Satellite SMS Backup Channel."),
+        h("span", null, "Zero packet loss for critical dispatch orders")
+      ),
 
       error &&
-        h(
-          "div",
-          { className: "offline-banner", style: { background: "rgba(239, 68, 68, 0.2)", color: "#fecaca" } },
-          h("span", null, `Operation Alert: ${error}`),
-          h("button", { className: "btn", onClick: () => setError("") }, "Dismiss")
-        ),
+      h(
+        "div",
+        { className: "offline-banner", style: { background: "rgba(239, 68, 68, 0.2)", color: "#fecaca" } },
+        h("span", null, `Operation Alert: ${error}`),
+        h("button", { className: "btn", onClick: () => setError("") }, "Dismiss")
+      ),
 
       h(
         "main",
@@ -493,111 +493,110 @@
               pendingOrders.length === 0
                 ? h("div", { className: "muted" }, "No pending relief orders. Trigger a disaster scenario to run the multi-agent pipeline.")
                 : h(
-                    "div",
-                    { className: "card-list" },
-                    pendingOrders.map((order) =>
+                  "div",
+                  { className: "card-list" },
+                  pendingOrders.map((order) =>
+                    h(
+                      "div",
+                      {
+                        key: order.id,
+                        className: `item-card ${order.priority === "critical_medical" ? "critical-medical" : ""}`,
+                      },
                       h(
                         "div",
-                        {
-                          key: order.id,
-                          className: `item-card ${order.priority === "critical_medical" ? "critical-medical" : ""}`,
-                        },
+                        { className: "item-row" },
+                        h("strong", null, `${order.id} • ${order.target_zone_name}`),
                         h(
-                          "div",
-                          { className: "item-row" },
-                          h("strong", null, `${order.id} • ${order.target_zone_name}`),
-                          h(
-                            "span",
-                            {
-                              className: `badge ${
-                                order.priority === "critical_medical"
-                                  ? "badge-critical"
-                                  : order.priority === "high"
+                          "span",
+                          {
+                            className: `badge ${order.priority === "critical_medical"
+                                ? "badge-critical"
+                                : order.priority === "high"
                                   ? "badge-high"
                                   : "badge-standard"
                               }`,
-                            },
-                            order.priority.replace("_", " ")
-                          )
-                        ),
-                        h(
-                          "div",
-                          { className: "muted", style: { marginTop: "4px" } },
-                          `${order.quantity} ${order.supply_category.toUpperCase()} from ${order.warehouse_id} • Vehicle ${order.vehicle_id} • ${order.distance_km} km (ETA ${order.eta_minutes} min)`
-                        ),
-                        h("div", { style: { fontSize: "12px", marginTop: "6px", color: "#cbd5e1" } }, order.rationale),
-                        h(
-                          "div",
-                          { style: { display: "flex", gap: "8px", marginTop: "10px" } },
-                          h(
-                            "button",
-                            {
-                              className: "btn btn-success",
-                              disabled: busy,
-                              onClick: () =>
-                                runAction(() =>
-                                  apiRequest(`/api/orders/${order.id}/approve`, {
-                                    method: "POST",
-                                    body: JSON.stringify({ operator_name: operatorName }),
-                                  })
-                                ),
-                            },
-                            "Approve & Dispatch"
-                          ),
-                          h(
-                            "button",
-                            {
-                              className: "btn btn-danger",
-                              disabled: busy,
-                              onClick: () =>
-                                runAction(() =>
-                                  apiRequest(`/api/orders/${order.id}/reject`, {
-                                    method: "POST",
-                                    body: JSON.stringify({
-                                      operator_name: operatorName,
-                                      reason: "Operator held dispatch for field verification",
-                                    }),
-                                  })
-                                ),
-                            },
-                            "Hold / Reject"
-                          )
+                          },
+                          order.priority.replace("_", " ")
                         )
-                      )
-                    )
-                  ),
-
-              activeOrders.length > 0 &&
-                h(
-                  "div",
-                  { style: { marginTop: "16px" } },
-                  h("div", { className: "kpi-label", style: { marginBottom: "8px" } }, "Active & Completed Deliveries"),
-                  h(
-                    "div",
-                    { className: "card-list" },
-                    activeOrders.slice(0, 6).map((o) =>
+                      ),
                       h(
                         "div",
-                        { key: o.id, className: "item-card" },
+                        { className: "muted", style: { marginTop: "4px" } },
+                        `${order.quantity} ${order.supply_category.toUpperCase()} from ${order.warehouse_id} • Vehicle ${order.vehicle_id} • ${order.distance_km} km (ETA ${order.eta_minutes} min)`
+                      ),
+                      h("div", { style: { fontSize: "12px", marginTop: "6px", color: "#cbd5e1" } }, order.rationale),
+                      h(
+                        "div",
+                        { style: { display: "flex", gap: "8px", marginTop: "10px" } },
                         h(
-                          "div",
-                          { className: "item-row" },
-                          h("span", { style: { fontWeight: 600, fontSize: "12px" } }, `${o.id} -> ${o.target_zone_name}`),
-                          h(
-                            "span",
-                            { className: `badge ${o.approval_status === "delivered" ? "badge-success" : "badge-info"}` },
-                            o.approval_status.replace("_", " ")
-                          )
+                          "button",
+                          {
+                            className: "btn btn-success",
+                            disabled: busy,
+                            onClick: () =>
+                              runAction(() =>
+                                apiRequest(`/api/orders/${order.id}/approve`, {
+                                  method: "POST",
+                                  body: JSON.stringify({ operator_name: operatorName }),
+                                })
+                              ),
+                          },
+                          "Approve & Dispatch"
                         ),
                         h(
-                          "div",
-                          { className: "muted" },
-                          `${o.quantity} ${o.supply_category} • ${o.vehicle_id} • Approved by ${o.approved_by || "Operator"}`
+                          "button",
+                          {
+                            className: "btn btn-danger",
+                            disabled: busy,
+                            onClick: () =>
+                              runAction(() =>
+                                apiRequest(`/api/orders/${order.id}/reject`, {
+                                  method: "POST",
+                                  body: JSON.stringify({
+                                    operator_name: operatorName,
+                                    reason: "Operator held dispatch for field verification",
+                                  }),
+                                })
+                              ),
+                          },
+                          "Hold / Reject"
                         )
                       )
                     )
                   )
+                ),
+
+              activeOrders.length > 0 &&
+              h(
+                "div",
+                { style: { marginTop: "16px" } },
+                h("div", { className: "kpi-label", style: { marginBottom: "8px" } }, "Active & Completed Deliveries"),
+                h(
+                  "div",
+                  { className: "card-list" },
+                  activeOrders.slice(0, 6).map((o) =>
+                    h(
+                      "div",
+                      { key: o.id, className: "item-card" },
+                      h(
+                        "div",
+                        { className: "item-row" },
+                        h("span", { style: { fontWeight: 600, fontSize: "12px" } }, `${o.id} -> ${o.target_zone_name}`),
+                        h(
+                          "span",
+                          { className: `badge ${o.approval_status === "delivered" ? "badge-success" : "badge-info"}` },
+                          o.approval_status.replace("_", " ")
+                        )
+                      ),
+                      h(
+                        "div",
+                        { className: "muted" },
+                        `${o.quantity} ${o.supply_category} • ${o.vehicle_id} • Approved by ${o.approved_by || "Operator"}`
+                      )
+                    )
+                  )
                 )
+              )
             )
           )
         ),
@@ -634,59 +633,58 @@
               { className: "panel-body scroll-body" },
               leftTab === "alerts"
                 ? h(
-                    "div",
-                    { className: "card-list" },
-                    (data.alerts || []).map((a) =>
+                  "div",
+                  { className: "card-list" },
+                  (data.alerts || []).map((a) =>
+                    h(
+                      "div",
+                      { key: a.id, className: "item-card" },
                       h(
                         "div",
-                        { key: a.id, className: "item-card" },
-                        h(
-                          "div",
-                          { className: "item-row" },
-                          h("strong", { style: { fontSize: "13px" } }, a.title),
-                          h("span", { className: `badge badge-${a.severity === "critical" ? "critical" : "warning"}` }, a.severity)
-                        ),
-                        h("div", { className: "muted", style: { marginTop: "4px" } }, a.description),
-                        h("div", { className: "muted", style: { marginTop: "4px", fontSize: "11px" } }, `Issued: ${formatTime(a.created_at)}`)
-                      )
+                        { className: "item-row" },
+                        h("strong", { style: { fontSize: "13px" } }, a.title),
+                        h("span", { className: `badge badge-${a.severity === "critical" ? "critical" : "warning"}` }, a.severity)
+                      ),
+                      h("div", { className: "muted", style: { marginTop: "4px" } }, a.description),
+                      h("div", { className: "muted", style: { marginTop: "4px", fontSize: "11px" } }, `Issued: ${formatTime(a.created_at)}`)
                     )
                   )
+                )
                 : h(
-                    "table",
+                  "table",
+                  null,
+                  h("thead", null, h("tr", null, h("th", null, "Corridor"), h("th", null, "Status"), h("th", null, "Action"))),
+                  h(
+                    "tbody",
                     null,
-                    h("thead", null, h("tr", null, h("th", null, "Corridor"), h("th", null, "Status"), h("th", null, "Action"))),
-                    h(
-                      "tbody",
-                      null,
-                      (data.roads || []).map((r) =>
+                    (data.roads || []).map((r) =>
+                      h(
+                        "tr",
+                        { key: r.id },
+                        h("td", null, h("div", { style: { fontWeight: 600 } }, r.name), h("div", { className: "muted" }, `${r.id} • ${r.distance_km} km`)),
                         h(
-                          "tr",
-                          { key: r.id },
-                          h("td", null, h("div", { style: { fontWeight: 600 } }, r.name), h("div", { className: "muted" }, `${r.id} • ${r.distance_km} km`)),
+                          "td",
+                          null,
                           h(
-                            "td",
-                            null,
-                            h(
-                              "span",
-                              {
-                                className: `badge ${
-                                  r.status === "flooded" ? "badge-critical" : r.status === "blocked" ? "badge-warning" : "badge-success"
+                            "span",
+                            {
+                              className: `badge ${r.status === "flooded" ? "badge-critical" : r.status === "blocked" ? "badge-warning" : "badge-success"
                                 }`,
-                              },
-                              r.status
-                            )
-                          ),
-                          h(
-                            "td",
-                            null,
-                            r.status === "open"
-                              ? h("button", { className: "btn btn-danger", onClick: () => handleRoadStatusChange(r.id, "flooded") }, "Flood")
-                              : h("button", { className: "btn btn-success", onClick: () => handleRoadStatusChange(r.id, "open") }, "Reopen")
+                            },
+                            r.status
                           )
+                        ),
+                        h(
+                          "td",
+                          null,
+                          r.status === "open"
+                            ? h("button", { className: "btn btn-danger", onClick: () => handleRoadStatusChange(r.id, "flooded") }, "Flood")
+                            : h("button", { className: "btn btn-success", onClick: () => handleRoadStatusChange(r.id, "open") }, "Reopen")
                         )
                       )
                     )
                   )
+                )
             )
           ),
 
@@ -717,9 +715,8 @@
                         h(
                           "span",
                           {
-                            className: `badge ${
-                              v.status === "en_route" ? "badge-success" : v.status === "reserved" ? "badge-info" : "badge-standard"
-                            }`,
+                            className: `badge ${v.status === "en_route" ? "badge-success" : v.status === "reserved" ? "badge-info" : "badge-standard"
+                              }`,
                           },
                           v.status.replace("_", " ")
                         )
@@ -729,18 +726,18 @@
                         null,
                         v.status === "en_route"
                           ? h(
+                            "div",
+                            null,
+                            h("div", { className: "muted" }, `${v.eta_minutes} min (${Math.round(v.route_progress * 100)}%)`),
+                            h(
                               "div",
-                              null,
-                              h("div", { className: "muted" }, `${v.eta_minutes} min (${Math.round(v.route_progress * 100)}%)`),
-                              h(
-                                "div",
-                                { className: "progress-track" },
-                                h("div", {
-                                  className: "progress-fill",
-                                  style: { width: `${Math.round(v.route_progress * 100)}%`, background: "#10b981" },
-                                })
-                              )
+                              { className: "progress-track" },
+                              h("div", {
+                                className: "progress-fill",
+                                style: { width: `${Math.round(v.route_progress * 100)}%`, background: "#10b981" },
+                              })
                             )
+                          )
                           : h("span", { className: "muted" }, v.home_warehouse_id)
                       )
                     )
@@ -832,65 +829,65 @@
               "div",
               { className: "panel-body scroll-body" },
               feedTab === "agents" &&
-                h(
-                  "div",
-                  { className: "card-list" },
-                  (data.agent_events || []).map((ev) =>
+              h(
+                "div",
+                { className: "card-list" },
+                (data.agent_events || []).map((ev) =>
+                  h(
+                    "div",
+                    { key: ev.id, className: "item-card" },
                     h(
                       "div",
-                      { key: ev.id, className: "item-card" },
-                      h(
-                        "div",
-                        { className: "item-row" },
-                        h("strong", { style: { fontSize: "12px", color: "#7dd3fc" } }, ev.agent_name),
-                        h("span", { className: `badge badge-${ev.severity === "critical" ? "critical" : ev.severity}` }, ev.stage)
-                      ),
-                      h("div", { style: { fontSize: "12px", marginTop: "4px" } }, ev.message),
-                      h("div", { className: "muted", style: { fontSize: "10px", marginTop: "3px" } }, formatTime(ev.created_at))
-                    )
-                  )
-                ),
-              feedTab === "audit" &&
-                h(
-                  "div",
-                  { className: "card-list" },
-                  (data.audit_logs || []).map((log) =>
-                    h(
-                      "div",
-                      { key: log.id, className: "item-card" },
-                      h(
-                        "div",
-                        { className: "item-row" },
-                        h("strong", { style: { fontSize: "12px" } }, `${log.actor} • ${log.action}`),
-                        h("span", { className: "muted" }, formatTime(log.created_at))
-                      ),
-                      h("div", { className: "muted", style: { marginTop: "3px" } }, `${log.entity_type} (${log.entity_id}): ${log.details}`)
-                    )
-                  )
-                ),
-              feedTab === "notifications" &&
-                h(
-                  "div",
-                  { className: "card-list" },
-                  (data.notifications || []).map((n) =>
-                    h(
-                      "div",
-                      { key: n.id, className: "item-card" },
-                      h(
-                        "div",
-                        { className: "item-row" },
-                        h("strong", { style: { fontSize: "12px" } }, n.channel),
-                        h(
-                          "span",
-                          { className: `badge ${n.delivery_status === "delivered_backup" ? "badge-warning" : "badge-success"}` },
-                          n.delivery_status
-                        )
-                      ),
-                      h("div", { style: { fontSize: "12px", marginTop: "4px" } }, `${n.recipient}: ${n.message}`),
-                      h("div", { className: "muted", style: { fontSize: "10px", marginTop: "3px" } }, formatTime(n.created_at))
-                    )
+                      { className: "item-row" },
+                      h("strong", { style: { fontSize: "12px", color: "#7dd3fc" } }, ev.agent_name),
+                      h("span", { className: `badge badge-${ev.severity === "critical" ? "critical" : ev.severity}` }, ev.stage)
+                    ),
+                    h("div", { style: { fontSize: "12px", marginTop: "4px" } }, ev.message),
+                    h("div", { className: "muted", style: { fontSize: "10px", marginTop: "3px" } }, formatTime(ev.created_at))
                   )
                 )
+              ),
+              feedTab === "audit" &&
+              h(
+                "div",
+                { className: "card-list" },
+                (data.audit_logs || []).map((log) =>
+                  h(
+                    "div",
+                    { key: log.id, className: "item-card" },
+                    h(
+                      "div",
+                      { className: "item-row" },
+                      h("strong", { style: { fontSize: "12px" } }, `${log.actor} • ${log.action}`),
+                      h("span", { className: "muted" }, formatTime(log.created_at))
+                    ),
+                    h("div", { className: "muted", style: { marginTop: "3px" } }, `${log.entity_type} (${log.entity_id}): ${log.details}`)
+                  )
+                )
+              ),
+              feedTab === "notifications" &&
+              h(
+                "div",
+                { className: "card-list" },
+                (data.notifications || []).map((n) =>
+                  h(
+                    "div",
+                    { key: n.id, className: "item-card" },
+                    h(
+                      "div",
+                      { className: "item-row" },
+                      h("strong", { style: { fontSize: "12px" } }, n.channel),
+                      h(
+                        "span",
+                        { className: `badge ${n.delivery_status === "delivered_backup" ? "badge-warning" : "badge-success"}` },
+                        n.delivery_status
+                      )
+                    ),
+                    h("div", { style: { fontSize: "12px", marginTop: "4px" } }, `${n.recipient}: ${n.message}`),
+                    h("div", { className: "muted", style: { fontSize: "10px", marginTop: "3px" } }, formatTime(n.created_at))
+                  )
+                )
+              )
             )
           )
         )
@@ -898,5 +895,6 @@
     );
   }
 
-  ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+  const root = ReactDOM.createRoot(document.getElementById("root"));
+  root.render(h(App));
 })();
